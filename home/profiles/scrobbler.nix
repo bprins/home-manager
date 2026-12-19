@@ -5,7 +5,19 @@
   ...
 }:
 {
-  home.packages = [ pkgs.multi-scrobbler ];
+  home.packages = [
+    pkgs.multi-scrobbler
+    (pkgs.writeShellApplication {
+      name = "lastfm-export";
+      runtimeInputs = with pkgs; [
+        coreutils
+        curl
+        jq
+        sqlite
+      ];
+      text = builtins.readFile ./scrobbler/lastfm-export.sh;
+    })
+  ];
 
   launchd.agents.multi-scrobbler = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
