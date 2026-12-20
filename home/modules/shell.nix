@@ -23,5 +23,12 @@
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;
+    # zsh picks vi mode from EDITOR=nvim; unbound ^[[H/^[[F fall back to ESC and drop into vicmd
+    initContent = ''
+      for km in viins vicmd; do
+        bindkey -M $km '^[[H' beginning-of-line
+        bindkey -M $km '^[[F' end-of-line
+      done
+    '';
   };
 }
