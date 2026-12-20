@@ -89,3 +89,20 @@ home-manager expire-generations "-30 days"
 nix profile wipe-history --older-than 30d --profile ~/.local/state/nix/profiles/profile
 nix store gc
 ```
+
+### `nix store gc` fails on an `.app` bundle
+
+```
+error: fchmodat "/nix/store/…-ghostty-bin-…/Applications/Ghostty.app": Operation not permitted
+```
+
+Once an app has been launched, macOS tags its bundle with `com.apple.macl`. After that, only a process with the App Management permission can change or delete it, and that includes root. The GC runs in the Determinate daemon, which doesn't have that permission by default.
+
+Fix (once per machine): in System Settings → Privacy & Security → App Management, click +, press ⌘⇧G and add `/usr/local/bin/determinate-nixd`. Then:
+
+```sh
+sudo launchctl kickstart -k system/systems.determinate.nix-daemon
+nix store gc
+```
+
+Or, to skip the daemon: grant App Management to the terminal, restart the terminal and run `sudo nix store gc --store local`.
