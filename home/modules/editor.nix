@@ -2,21 +2,29 @@
   # language servers, formatters and linters driven by neovim
   home.packages = with pkgs; [
     ansible-language-server
+    bash-language-server
+    docker-compose-language-service
+    dockerfile-language-server
     gofumpt
     gopls
     gotools
+    hadolint
     lua-language-server
-    luajitPackages.luarocks
     markdown-toc
     markdownlint-cli2
     marksman
+    nil
+    nixfmt
     prettier
     pyright
     ruff
+    shellcheck
     shfmt
+    statix
     stylua
     taplo
     tree-sitter
+    vscode-langservers-extracted
     yaml-language-server
   ];
 
