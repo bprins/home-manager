@@ -3,6 +3,7 @@
   home.packages = with pkgs; [
     ansible-language-server
     bash-language-server
+    curl
     docker-compose-language-service
     dockerfile-language-server
     gofumpt
