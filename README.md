@@ -19,7 +19,7 @@ MacOS, with the host name from [Usage](#usage):
 nix run home-manager/master -- switch --flake .#<host>
 ```
 
-Linux, where the host name follows from the architecture:
+Linux, with a named host from [Usage](#usage), or the minimal config for the architecture:
 
 ```sh
 nix run home-manager/master -- switch --flake .#bprins-linux-$(uname -m)
@@ -64,7 +64,13 @@ home-manager switch --flake .#bprins-macmini
 home-manager switch --flake .#bprins-macbookpro
 ```
 
-Linux:
+Linux, per machine:
+
+```sh
+home-manager switch --flake .#bprins-agentlab
+```
+
+Any other Linux machine gets the minimal config, without profiles:
 
 ```sh
 home-manager switch --flake .#bprins-linux-$(uname -m)

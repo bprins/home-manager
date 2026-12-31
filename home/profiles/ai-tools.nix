@@ -1,7 +1,5 @@
 { lib, pkgs, ... }:
 {
-  imports = [ ./openshell.nix ];
-
   programs.claude-code = {
     enable = true;
     # Read-only once managed: settings changed from inside Claude Code (/config,

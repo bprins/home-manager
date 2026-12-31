@@ -68,6 +68,7 @@
               ./home/profiles/github.nix
               ./home/profiles/notes.nix
               ./home/profiles/media.nix
+              ./home/profiles/openshell.nix
             ];
           };
           bprins-macmini = {
@@ -87,6 +88,10 @@
           bprins-macbookpro = {
             system = "aarch64-darwin";
             modules = [ ./home/darwin.nix ];
+          };
+          bprins-agentlab = {
+            system = "x86_64-linux";
+            modules = [ ./home/profiles/ai-tools.nix ];
           };
         };
     in
