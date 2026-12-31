@@ -91,7 +91,10 @@
           };
           bprins-agentlab = {
             system = "x86_64-linux";
-            modules = [ ./home/profiles/ai-tools.nix ];
+            modules = [
+              ./home/profiles/ai-tools.nix
+              ./home/profiles/github.nix
+            ];
           };
         };
     in
