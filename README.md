@@ -9,7 +9,20 @@ Clone this repository to `~/code/home-manager`. Some config (e.g. `~/.config/nvi
 ```sh
 curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+```
+
+Then, from the checkout, run the first switch.
+
+MacOS, with the host name from [Usage](#usage):
+
+```sh
 nix run home-manager/master -- switch --flake .#<host>
+```
+
+Linux, where the host name follows from the architecture:
+
+```sh
+nix run home-manager/master -- switch --flake .#bprins-linux-$(uname -m)
 ```
 
 After the first switch `home-manager` is on the `PATH`.
@@ -23,10 +36,21 @@ extra-substituters = https://bprins.cachix.org https://catppuccin.cachix.org
 extra-trusted-public-keys = bprins.cachix.org-1:5aeG+RRkCdnpPoX1hibdT6XCaVeNCKGQ/+YXQdc2lyU= catppuccin.cachix.org-1:noG/4HkbhJb+lUAdKrph6LaozJvAeEEZj4N732IysmU=
 ```
 
-Restart the daemon and confirm both caches are listed:
+Restart the daemon on MacOS:
 
 ```sh
 sudo launchctl kickstart -k system/systems.determinate.nix-daemon
+```
+
+Or on Linux:
+
+```sh
+sudo systemctl restart nix-daemon.service
+```
+
+Confirm both caches are listed:
+
+```sh
 nix config show | grep substituters
 ```
 
@@ -46,7 +70,14 @@ Linux:
 home-manager switch --flake .#bprins-linux-$(uname -m)
 ```
 
-When using a `~/.config/home-manager/local.nix` to maintain local overrides add `--impure` to the `home-manager switch` command.
+When using a `~/.config/home-manager/local.nix` to maintain local overrides add `--impure` to the `home-manager switch` command. The username defaults to `bprins`, so a machine with a different user needs at least:
+
+```nix
+{
+  home.username = "youruser";
+  home.homeDirectory = "/home/youruser";
+}
+```
 
 ## Updates
 
