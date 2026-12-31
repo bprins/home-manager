@@ -12,6 +12,11 @@
     # No nixpkgs follows: builds against catppuccin's own pin are what
     # catppuccin.cachix.org holds, so CI can fetch whiskers instead of compiling it.
     catppuccin.url = "github:catppuccin/nix";
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -20,6 +25,7 @@
       nixpkgs,
       home-manager,
       catppuccin,
+      rex,
       ...
     }:
     let
@@ -40,6 +46,7 @@
           modules = [
             ./home/common.nix
             catppuccin.homeModules.catppuccin
+            rex.homeModules.default
           ]
           ++ modules;
         };
@@ -94,6 +101,7 @@
             modules = [
               ./home/profiles/ai-tools.nix
               ./home/profiles/github.nix
+              ./home/profiles/rex.nix
             ];
           };
         };
