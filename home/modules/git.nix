@@ -3,6 +3,7 @@
     enable = true;
     settings = {
       git.commit.signOff = true;
+      update.days = 0; # "never" still checks and shows a note
       customCommands = [
         {
           key = "O";
